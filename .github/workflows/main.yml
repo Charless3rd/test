@@ -1,12 +1,7 @@
-name: Mover pasta para a raiz
+name: Mover Funkin para a raiz
 
 on:
   workflow_dispatch:
-    inputs:
-      pasta:
-        description: 'Nome da pasta atual (ex: projeto-extraido)'
-        required: true
-        default: 'projeto-extraido'
 
 permissions:
   contents: write
@@ -21,13 +16,13 @@ jobs:
       - name: Mover arquivos para a raiz
         run: |
           shopt -s dotglob
-          mv "${{ inputs.pasta }}"/* .
-          rmdir "${{ inputs.pasta }}"
+          mv projeto-extraido/Funkin-0.8.6/* .
+          rm -rf projeto-extraido
 
       - name: Commit e push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add .
-          git commit -m "Move arquivos de ${{ inputs.pasta }} para a raiz"
+          git commit -m "Move Funkin-0.8.6 para a raiz"
           git push
