@@ -18,10 +18,11 @@ jobs:
       - name: Checkout do repositório
         uses: actions/checkout@v4
 
-      - name: Extrair conteúdo direto na raiz
+      - name: Extrair conteúdo direto na raiz (sem .github)
         run: |
           mkdir temp_extract
-          unzip -o "${{ inputs.zip_path }}" -d temp_extract
+          unzip -oq "${{ inputs.zip_path }}" -d temp_extract
+          rm -rf temp_extract/*/.github
           shopt -s dotglob
           cp -rf temp_extract/*/* .
           rm -rf temp_extract "${{ inputs.zip_path }}"
@@ -33,3 +34,4 @@ jobs:
           git add .
           git commit -m "Extrai ${{ inputs.zip_path }} direto na raiz"
           git push
+
