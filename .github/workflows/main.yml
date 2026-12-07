@@ -1,28 +1,35 @@
-name: Mover Funkin para a raiz
+name: Unzip direto na raiz
 
 on:
   workflow_dispatch:
+    inputs:
+      zip_path:
+        description: 'Nome do arquivo .zip no repo'
+        required: true
+        default: 'Funkin-0.8.6.zip'
 
 permissions:
   contents: write
 
 jobs:
-  mover:
+  unzip:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v4
 
-      - name: Mover arquivos para a raiz
+      - name: Extrair conteúdo direto na raiz
         run: |
+          mkdir temp_extract
+          unzip -o "${{ inputs.zip_path }}" -d temp_extract
           shopt -s dotglob
-          mv projeto-extraido/Funkin-0.8.6/* .
-          rm -rf projeto-extraido
+          cp -rf temp_extract/*/* .
+          rm -rf temp_extract "${{ inputs.zip_path }}"
 
       - name: Commit e push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add .
-          git commit -m "Move Funkin-0.8.6 para a raiz"
+          git commit -m "Extrai ${{ inputs.zip_path }} direto na raiz"
           git push
