@@ -1,0 +1,32 @@
+name: Unzip projeto
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: 'Caminho do arquivo .zip no repo (ex: projeto.zip)'
+        required: true
+        default: 'projeto.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fazer checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair arquivo ZIP
+        run: |
+          unzip -o "${{ inputs.zip_path }}" -d ./projeto-extraido
+          rm "${{ inputs.zip_path }}"
+
+      - name: Commit e push dos arquivos extraídos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Extrai ${{ inputs.zip_path }}"
+          git push
